@@ -80,15 +80,15 @@ New here? [GETTING_STARTED](GETTING_STARTED.md) walks discovery → read → ins
 
 Operators get leverage from **about 5–7 named workflows**, not bulk dumps. Method: [earned-skills index](https://github.com/frankxai/awesome-hermes-agent-skills/blob/main/docs/EARNED-SKILLS.md) · [safety gate](https://github.com/frankxai/awesome-hermes-agent-skills/blob/main/docs/QUALITY-AND-SAFETY.md).
 
-| Pack                                                                                  | Pulse (2026-11-29)  | Job                                                          | Install                                          |
-| ------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------ | ------------------------------------------------ |
-| [greensock/gsap-skills](https://github.com/greensock/gsap-skills)                     | MIT · 19.3k★        | Official GSAP agent skills — timelines, ScrollTrigger, React | `npx skills add greensock/gsap-skills`           |
-| [remotion-dev/skills](https://github.com/remotion-dev/skills)                         | 8.4k★               | Official Remotion agent skills                               | `npx skills add remotion-dev/skills`             |
-| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT · 3.9k★         | Motion-design principles for Lottie / dotLottie output       | `npx skills add LottieFiles/motion-design-skill` |
-| [Orkas-AI/Orkas-VideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)           | MIT · 416★          | 14-skill video pack driven by `plan.json`                    | see repo                                         |
-| [garrytan/gstack](https://github.com/garrytan/gstack)                                 | MIT · 143k★         | Design / motion QA passes                                    | see repo                                         |
+| Pack                                                                                  | Pulse (2026-11-29)   | Job                                                          | Install                                          |
+| ------------------------------------------------------------------------------------- | -------------------- | ------------------------------------------------------------ | ------------------------------------------------ |
+| [greensock/gsap-skills](https://github.com/greensock/gsap-skills)                     | MIT · 19.3k★         | Official GSAP agent skills — timelines, ScrollTrigger, React | `npx skills add greensock/gsap-skills`           |
+| [remotion-dev/skills](https://github.com/remotion-dev/skills)                         | 8.4k★                | Official Remotion agent skills                               | `npx skills add remotion-dev/skills`             |
+| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | MIT · 3.9k★          | Motion-design principles for Lottie / dotLottie output       | `npx skills add LottieFiles/motion-design-skill` |
+| [Orkas-AI/Orkas-VideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio)           | MIT · 416★           | 14-skill video pack driven by `plan.json`                    | see repo                                         |
+| [garrytan/gstack](https://github.com/garrytan/gstack)                                 | MIT · 143k★          | Design / motion QA passes                                    | see repo                                         |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design)                         | Apache-2.0 · 110.2k★ | Design + media workflows, Hermes via ACP                     | see repo                                         |
-| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector)                         | Apache-2.0 · 28.2k★ | Scan skill packs before install                              | see repo                                         |
+| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector)                         | Apache-2.0 · 28.2k★  | Scan skill packs before install                              | see repo                                         |
 
 Do not install unsigned ZIP/S3 skill blobs or mass-dump skill collections into a live profile.
 
