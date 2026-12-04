@@ -95,17 +95,25 @@ def score(findings, key):
     }
 
 
+def in_scope(findings, fixtures):
+    """Keep only findings on the selected fixtures, so pages outside the filter are not counted as false positives."""
+    if not fixtures:
+        return findings
+    return [f for f in findings if any(str(f.get("fixture", "")).startswith(p) for p in fixtures)]
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("runs", nargs="+")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--fixtures", help="comma-separated fixture name prefixes to score, e.g. 01,02,03")
     args = parser.parse_args()
-    key = load_key(fixtures=args.fixtures.split(",") if args.fixtures else None)
+    fixtures = args.fixtures.split(",") if args.fixtures else None
+    key = load_key(fixtures=fixtures)
     results = {}
     for run in args.runs:
         data = json.loads(Path(run).read_text(encoding="utf-8"))
-        results[run] = score(data.get("findings", []), key)
+        results[run] = score(in_scope(data.get("findings", []), fixtures), key)
     recalls = [r["recall"] for r in results.values()]
     summary = {"runs": len(recalls), "recallMean": round(statistics.mean(recalls), 3),
                "recallMin": min(recalls), "recallMax": max(recalls)}

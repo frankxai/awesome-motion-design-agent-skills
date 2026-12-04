@@ -92,6 +92,12 @@ class ScoreTests(unittest.TestCase):
         r = scorer.score([{"fixture": "06-faq.html", "line": 1, "category": "keyboard", "summary": "x"}], self.key)
         self.assertEqual(r["controlFalsePositives"], 1)
 
+    def test_fixture_filter_ignores_findings_on_other_pages(self):
+        key = scorer.load_key(ROOT, ["07", "08"])
+        everything = perfect(self.key)  # findings on all eight pages
+        r = scorer.score(scorer.in_scope(everything, ["07", "08"]), key)
+        self.assertEqual((r["recall"], r["precision"], r["falsePositives"]), (1.0, 1.0, 0))
+
 
 if __name__ == "__main__":
     unittest.main()
