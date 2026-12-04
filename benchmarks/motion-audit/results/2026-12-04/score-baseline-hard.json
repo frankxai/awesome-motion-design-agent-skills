@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "runs": 3,
+    "recallMean": 0.958,
+    "recallMin": 0.875,
+    "recallMax": 1.0
+  },
+  "runs": {
+    "benchmarks/motion-audit/results/2026-12-04/baseline-1.json": {
+      "recall": 1.0,
+      "precision": 0.25,
+      "found": [
+        "d07a",
+        "d07b",
+        "d07c",
+        "d07d",
+        "d08a",
+        "d08b",
+        "d08c",
+        "d08d"
+      ],
+      "missed": [],
+      "falsePositives": 24,
+      "duplicates": 0,
+      "controlFalsePositives": 0,
+      "findings": 32
+    },
+    "benchmarks/motion-audit/results/2026-12-04/baseline-2.json": {
+      "recall": 0.875,
+      "precision": 0.233,
+      "found": [
+        "d07a",
+        "d07b",
+        "d07d",
+        "d08a",
+        "d08b",
+        "d08c",
+        "d08d"
+      ],
+      "missed": [
+        "d07c"
+      ],
+      "falsePositives": 23,
+      "duplicates": 0,
+      "controlFalsePositives": 0,
+      "findings": 30
+    },
+    "benchmarks/motion-audit/results/2026-12-04/baseline-3.json": {
+      "recall": 1.0,
+      "precision": 0.273,
+      "found": [
+        "d07a",
+        "d07b",
+        "d07c",
+        "d07d",
+        "d08a",
+        "d08b",
+        "d08c",
+        "d08d"
+      ],
+      "missed": [],
+      "falsePositives": 24,
+      "duplicates": 0,
+      "controlFalsePositives": 0,
+      "findings": 33
+    }
+  }
+}

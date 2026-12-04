@@ -1,0 +1,69 @@
+{
+  "summary": {
+    "runs": 3,
+    "recallMean": 0.875,
+    "recallMin": 0.75,
+    "recallMax": 1.0
+  },
+  "runs": {
+    "benchmarks/motion-audit/results/2026-12-04/skill-1.json": {
+      "recall": 0.875,
+      "precision": 0.267,
+      "found": [
+        "d07a",
+        "d07b",
+        "d07c",
+        "d07d",
+        "d08a",
+        "d08b",
+        "d08d"
+      ],
+      "missed": [
+        "d08c"
+      ],
+      "falsePositives": 22,
+      "duplicates": 0,
+      "controlFalsePositives": 0,
+      "findings": 30
+    },
+    "benchmarks/motion-audit/results/2026-12-04/skill-2.json": {
+      "recall": 0.75,
+      "precision": 0.241,
+      "found": [
+        "d07a",
+        "d07b",
+        "d07c",
+        "d08a",
+        "d08b",
+        "d08d"
+      ],
+      "missed": [
+        "d07d",
+        "d08c"
+      ],
+      "falsePositives": 22,
+      "duplicates": 0,
+      "controlFalsePositives": 0,
+      "findings": 29
+    },
+    "benchmarks/motion-audit/results/2026-12-04/skill-3.json": {
+      "recall": 1.0,
+      "precision": 0.281,
+      "found": [
+        "d07a",
+        "d07b",
+        "d07c",
+        "d07d",
+        "d08a",
+        "d08b",
+        "d08c",
+        "d08d"
+      ],
+      "missed": [],
+      "falsePositives": 23,
+      "duplicates": 0,
+      "controlFalsePositives": 0,
+      "findings": 32
+    }
+  }
+}
