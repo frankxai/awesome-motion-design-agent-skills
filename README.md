@@ -48,6 +48,12 @@ Scan any third-party pack with `NVIDIA/SkillSpector` before it reaches a live pr
 
 [Explore the interactive easing study](examples/easing-study/README.md) · [Inspect the measured skill evidence](docs/skill-verification.md#november-19-verification)
 
+<!-- door:start -->
+
+> **Should motion be the first evaluated pack?** The five skills here stay free. We are testing a paid tier of skills that arrive with their eval suite and the run output, so you can see where each one fails before you install it. If you would pay for motion skills delivered that way, [join the list and say which skill should go first](https://www.frankx.ai/waitlist?intent=motion-design-skills&utm_source=github&utm_medium=readme&utm_campaign=awesome-motion-design-agent-skills). Two steps, every question skippable. No price is set and nothing is for sale yet.
+
+<!-- door:end -->
+
 ## Choose your workflow
 
 Five first-party skills, one per job. Read the `SKILL.md`, then install only what the work needs.
