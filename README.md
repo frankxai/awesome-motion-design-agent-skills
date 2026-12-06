@@ -12,15 +12,41 @@
 
 <!-- fleet:install-badges:end -->
 
-> Five installable `SKILL.md` workflows and a curated catalog of GSAP, Motion, Remotion, Rive, Lottie, and 3D tools for AI coding agents in Claude Code, Codex, Cursor, and Copilot.
+> Make the web move. An open collection of motion design intelligence for AI agents, creative developers and ambitious digital experiences.
 
-Every entry links to its primary source and carries a dated pulse. Companion FrankX lists sit at the end, never in front.
+Motion is meaning, not decoration. Five installable skills connect creative direction, cinematic web, programmatic video, generative media and motion QA to the tools you already use.
 
-**Doctrine:** static hierarchy first. Animate only to clarify state or narrative. Design the reduced-motion path — don't just disable it. Verify on real devices.
+[Start building](#install) · [Explore the showcase](#motion-showcase) · [Choose a workflow](#choose-your-workflow) · [Contribute](#contribution-standard)
+
+**Design doctrine:** static hierarchy first. Animate to clarify state or narrative. Design the reduced-motion path, not merely an off switch. Verify on real devices.
+
+## Motion showcase
+
+[![Easing, plotted: equal time intervals reveal how acceleration shapes perceived motion.](examples/easing-study/preview.webp)](examples/easing-study/README.md)
+
+**Easing, plotted.** A first-party interactive study with keyboard controls, reduced-motion parity and reproducible HyperFrames and Remotion renders. [Explore the study](examples/easing-study/README.md) · [Inspect measured evidence](examples/easing-study/evidence.json).
+
+| Creative discipline | Explore the ecosystem | Start with |
+| --- | --- | --- |
+| Cinematic web | [GSAP showcase](https://gsap.com/showcase/) | [Site motion director](skills/site-motion-excellence-director/SKILL.md) |
+| Living interfaces | [Motion](https://motion.dev/) | [Motion director](skills/motion-director/SKILL.md) |
+| Spatial experiences | [Three.js examples](https://threejs.org/examples/) | [Motion director](skills/motion-director/SKILL.md) |
+| Programmatic cinema | [Remotion](https://www.remotion.dev/) · [HyperFrames](https://github.com/heygen-com/hyperframes) | [Video agent](skills/remotion-video-agent/SKILL.md) |
+| Interactive characters | [Rive](https://rive.app/) · [LottieFiles](https://lottiefiles.com/) | [Motion director](skills/motion-director/SKILL.md) |
+| Generative media | [Anime.js](https://animejs.com/) · [Phaser](https://phaser.io/) | [Media director](skills/generative-media-director/SKILL.md) |
+
+These independent projects are credited references, not sponsors or endorsements. Their assets retain their respective rights.
 
 <!-- fleet:install:start -->
 
 ## Install
+
+Start with the five open skills in your project:
+
+```bash
+npx --yes skills add frankxai/awesome-motion-design-agent-skills -a codex -y
+```
+
 
 Five skills ship in [`skills/`](skills) as open-standard `SKILL.md` folders, verified on fresh checkouts for **Claude Code** and **Codex**.
 
@@ -50,7 +76,7 @@ Scan any third-party pack with `NVIDIA/SkillSpector` before it reaches a live pr
 
 <!-- door:start -->
 
-> **Should motion be the first evaluated pack?** The five skills here stay free. We are testing a paid tier of skills that arrive with their eval suite and the run output, so you can see where each one fails before you install it. If you would pay for motion skills delivered that way, [join the list and say which skill should go first](https://www.frankx.ai/waitlist?intent=motion-design-skills&utm_source=github&utm_medium=readme&utm_campaign=awesome-motion-design-agent-skills). Two steps, every question skippable. No price is set and nothing is for sale yet.
+> **Build with evidence.** The five skills remain free. We are exploring optional commercial production assets and evaluated workflows with inspectable test results. [Tell us what you would build next](https://www.frankx.ai/waitlist?intent=motion-design-skills&utm_source=github&utm_medium=readme&utm_campaign=awesome-motion-design-agent-skills). No paid product is announced here.
 
 <!-- door:end -->
 
@@ -183,6 +209,12 @@ Companion catalogs. The third-party projects above are this list's primary value
 ## Contribution standard
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full pull-request checklist. Open a PR with a primary URL, one-sentence distinct value, current maintenance evidence, license posture, and relevant safety or reduced-motion caveat. New skills must pass `skills-validate` (frontmatter `name` matches folder, `description` ≤ 1024 chars, no private paths) and fresh-checkout installation in Claude Code and Codex.
+
+## Support the ecosystem
+
+Maintainers, creative developers and toolmakers are invited to contribute reproducible examples, corrections and original demonstrations through [GitHub Discussions](https://github.com/frankxai/awesome-motion-design-agent-skills/discussions) or pull requests.
+
+We welcome proposals for funding open-source maintenance, public evaluations and educational demonstrations. Commercial relationships must be disclosed; funding never buys inclusion, ranking or favorable results. See [the editorial and partnership standard](docs/editorial-partnership-standard.md).
 
 ## Research method
 
