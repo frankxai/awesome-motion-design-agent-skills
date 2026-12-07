@@ -8,7 +8,7 @@
 
 <!-- fleet:install-badges:start -->
 
-[![Install: any agent](https://img.shields.io/badge/npx%20skills%20add-any%20agent-000000?style=for-the-badge&logo=npm)](#install) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://code.claude.com/docs/en/discover-plugins) [![Download for Claude.ai](https://img.shields.io/badge/Claude.ai%20%2F%20Cowork-download%20.zip-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://github.com/frankxai/awesome-motion-design-agent-skills/releases)
+![Install: any agent](https://img.shields.io/badge/npx%20skills%20add-any%20agent-000000?style=for-the-badge&logo=npm) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://code.claude.com/docs/en/discover-plugins) [![Download for Claude.ai](https://img.shields.io/badge/Claude.ai%20%2F%20Cowork-download%20.zip-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://github.com/frankxai/awesome-motion-design-agent-skills/releases)
 
 <!-- fleet:install-badges:end -->
 
@@ -22,18 +22,18 @@ Motion is meaning, not decoration. Five installable skills connect creative dire
 
 ## Motion showcase
 
-[![Easing, plotted: equal time intervals reveal how acceleration shapes perceived motion.](examples/easing-study/preview.webp)](examples/easing-study/README.md)
+![Easing, plotted: equal time intervals reveal how acceleration shapes perceived motion.](examples/easing-study/preview.webp)
 
 **Easing, plotted.** A first-party interactive study with keyboard controls, reduced-motion parity and reproducible HyperFrames and Remotion renders. [Explore the study](examples/easing-study/README.md) · [Inspect measured evidence](examples/easing-study/evidence.json).
 
-| Creative discipline | Explore the ecosystem | Start with |
-| --- | --- | --- |
-| Cinematic web | [GSAP showcase](https://gsap.com/showcase/) | [Site motion director](skills/site-motion-excellence-director/SKILL.md) |
-| Living interfaces | [Motion](https://motion.dev/) | [Motion director](skills/motion-director/SKILL.md) |
-| Spatial experiences | [Three.js examples](https://threejs.org/examples/) | [Motion director](skills/motion-director/SKILL.md) |
-| Programmatic cinema | [Remotion](https://www.remotion.dev/) · [HyperFrames](https://github.com/heygen-com/hyperframes) | [Video agent](skills/remotion-video-agent/SKILL.md) |
-| Interactive characters | [Rive](https://rive.app/) · [LottieFiles](https://lottiefiles.com/) | [Motion director](skills/motion-director/SKILL.md) |
-| Generative media | [Anime.js](https://animejs.com/) · [Phaser](https://phaser.io/) | [Media director](skills/generative-media-director/SKILL.md) |
+| Creative discipline    | Explore the ecosystem                                               | Start with           |
+| ---------------------- | ------------------------------------------------------------------- | -------------------- |
+| Cinematic web          | [GSAP showcase](https://gsap.com/showcase/)                         | Site motion director |
+| Living interfaces      | [Motion](https://motion.dev/)                                       | Motion director      |
+| Spatial experiences    | [Three.js examples](https://threejs.org/examples/)                  | Motion director      |
+| Programmatic cinema    | [Remotion](https://www.remotion.dev/) · HyperFrames                 | Video agent          |
+| Interactive characters | [Rive](https://rive.app/) · [LottieFiles](https://lottiefiles.com/) | Motion director      |
+| Generative media       | [Anime.js](https://animejs.com/) · [Phaser](https://phaser.io/)     | Media director       |
 
 These independent projects are credited references, not sponsors or endorsements. Their assets retain their respective rights.
 
@@ -72,7 +72,7 @@ Scan any third-party pack with `NVIDIA/SkillSpector` before it reaches a live pr
 
 <!-- fleet:install:end -->
 
-[Explore the interactive easing study](examples/easing-study/README.md) · [Inspect the measured skill evidence](docs/skill-verification.md#november-19-verification)
+Explore the interactive easing study · [Inspect the measured skill evidence](docs/skill-verification.md#november-19-verification)
 
 <!-- door:start -->
 
