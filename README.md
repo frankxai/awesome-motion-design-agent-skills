@@ -8,7 +8,7 @@
 
 <!-- fleet:install-badges:start -->
 
-[![Install: any agent](https://img.shields.io/badge/npx%20skills%20add-any%20agent-000000?style=for-the-badge&logo=npm)](#install) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://code.claude.com/docs/en/discover-plugins) [![Download for Claude.ai](https://img.shields.io/badge/Claude.ai%20%2F%20Cowork-download%20.zip-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://github.com/frankxai/awesome-motion-design-agent-skills/releases)
+[![Install: any agent](https://img.shields.io/badge/npx%20skills%20add-any%20agent-000000?style=for-the-badge&logo=npm)](#install) [![skills.sh](https://img.shields.io/badge/skills.sh-frankxai-06b6d4?style=for-the-badge)](https://skills.sh/frankxai/awesome-motion-design-agent-skills) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://code.claude.com/docs/en/discover-plugins) [![Download for Claude.ai](https://img.shields.io/badge/Claude.ai%20%2F%20Cowork-download%20.zip-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://github.com/frankxai/awesome-motion-design-agent-skills/releases)
 
 <!-- fleet:install-badges:end -->
 
@@ -42,6 +42,8 @@ npx --yes skills add frankxai/awesome-motion-design-agent-skills -a codex -y
 npx --yes skills list
 ```
 
+Browse all five skills and live install counts on [skills.sh](https://skills.sh/frankxai/awesome-motion-design-agent-skills).
+
 Scan any third-party pack with `NVIDIA/SkillSpector` before it reaches a live profile.
 
 <!-- fleet:install:end -->
@@ -50,7 +52,7 @@ Scan any third-party pack with `NVIDIA/SkillSpector` before it reaches a live pr
 
 <!-- door:start -->
 
-> **Should motion be the first evaluated pack?** The five skills here stay free. We are testing a paid tier of skills that arrive with their eval suite and the run output, so you can see where each one fails before you install it. If you would pay for motion skills delivered that way, [join the list and say which skill should go first](https://www.frankx.ai/waitlist?intent=motion-design-skills&utm_source=github&utm_medium=readme&utm_campaign=awesome-motion-design-agent-skills). Two steps, every question skippable. No price is set and nothing is for sale yet.
+> **Free starter atlas & evals (Whop):** The five motion skills here stay free under CC0-1.0. For the companion starter architecture atlas, eval rubric templates, and release notes across the broader skills catalog, claim the free **AI Builder Atlas & Eval Starter** (€0) at [Starlight Intelligence on Whop](https://whop.com/starlight-intelligence/). You can also [join the evaluated-pack waitlist](https://www.frankx.ai/waitlist?intent=motion-design-skills&utm_source=github&utm_medium=readme&utm_campaign=awesome-motion-design-agent-skills) to vote on which motion skill gets a full benchmarked pack next.
 
 <!-- door:end -->
 
