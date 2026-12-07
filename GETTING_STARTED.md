@@ -4,7 +4,7 @@ This repository ships **five installable agent skills** under [`skills/`](./skil
 
 ## 1. Discover the available skills
 
-Use the [`vercel-labs/skills`](https://github.com/vercel-labs/skills) CLI to list the skills exposed by this repository:
+Use the [`vercel-labs/skills`](https://github.com/vercel-labs/skills) CLI or browse the [skills.sh listing](https://skills.sh/frankxai/awesome-motion-design-agent-skills) to inspect and install the skills exposed by this repository:
 
 ```bash
 npx --yes skills add frankxai/awesome-motion-design-agent-skills --list
@@ -71,3 +71,7 @@ See the [dated install and removal matrix](quality/README.md) and [native discov
 ## 6. Safety for third-party installs
 
 For third-party skill packs, prefer official upstream repositories and scan them before installation with [`NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector).
+
+## 7. Free companion atlas and eval starter
+
+After installing via `npx skills add`, grab the free **AI Builder Atlas & Eval Starter** (€0) at [Starlight Intelligence on Whop](https://whop.com/starlight-intelligence/) for the companion multi-harness architecture atlas, eval rubric templates, and release notes.
