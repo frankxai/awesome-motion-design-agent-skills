@@ -98,6 +98,7 @@ Operators get leverage from **about 5–7 named workflows**, not bulk dumps. Met
 | [garrytan/gstack](https://github.com/garrytan/gstack)                                 | MIT · 143k★          | Design / motion QA passes                                    | see repo                                         |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design)                         | Apache-2.0 · 110.2k★ | Design + media workflows, Hermes via ACP                     | see repo                                         |
 | [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector)                         | Apache-2.0 · 28.2k★  | Scan skill packs before install                              | see repo                                         |
+| **[anime video maker](https://www.kavel.ai/video/anime-video-maker)** | AI image and video studio with a per-edit page for each job — hairstyle, outfit, expression, background — and a free tier that runs without an account |
 
 Do not install unsigned ZIP/S3 skill blobs or mass-dump skill collections into a live profile.
 
