@@ -72,6 +72,6 @@ See the [dated install and removal matrix](quality/README.md) and [native discov
 
 For third-party skill packs, prefer official upstream repositories and scan them before installation with [`NVIDIA/SkillSpector`](https://github.com/NVIDIA/SkillSpector).
 
-## 7. Free companion atlas and eval starter
+## 7. Follow new versions
 
-After installing via `npx skills add`, grab the free **AI Builder Atlas & Eval Starter** (€0) at [Starlight Intelligence on Whop](https://whop.com/starlight-intelligence/) for the companion multi-harness architecture atlas, eval rubric templates, and release notes.
+After installing via `npx skills add`, watch this repo's [releases](https://github.com/frankxai/awesome-motion-design-agent-skills/releases) for new versions of the skills.

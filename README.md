@@ -52,7 +52,7 @@ Explore the interactive easing study · [Inspect the measured skill evidence](do
 
 <!-- door:start -->
 
-> **Free starter atlas & evals (Whop):** The five motion skills here stay free under CC0-1.0. For the companion starter architecture atlas, eval rubric templates, and release notes across the broader skills catalog, claim the free **AI Builder Atlas & Eval Starter** (€0) at [Starlight Intelligence on Whop](https://whop.com/starlight-intelligence/). You can also [join the evaluated-pack waitlist](https://www.frankx.ai/waitlist?source=motion-design-skills&utm_medium=readme&utm_campaign=awesome-motion-design-agent-skills) to vote on which motion skill gets a full benchmarked pack next.
+> **Free to use:** The five motion skills here are released under CC0-1.0. To hear about new versions, watch this repo's [releases](https://github.com/frankxai/awesome-motion-design-agent-skills/releases). To suggest the next skill, [open an issue](https://github.com/frankxai/awesome-motion-design-agent-skills/issues/new).
 
 <!-- door:end -->
 
