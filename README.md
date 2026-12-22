@@ -52,7 +52,7 @@ Explore the interactive easing study · [Inspect the measured skill evidence](do
 
 <!-- door:start -->
 
-> **Free to use:** The five motion skills here are released under CC0-1.0. To hear about new versions, watch this repo's [releases](https://github.com/frankxai/awesome-motion-design-agent-skills/releases). To suggest the next skill, [open an issue](https://github.com/frankxai/awesome-motion-design-agent-skills/issues/new).
+> **Free to use:** The five motion skills here are released under CC0-1.0. To hear about new versions, use GitHub's Watch button on this repo and choose releases. To suggest the next skill, [open an issue](https://github.com/frankxai/awesome-motion-design-agent-skills/issues/new).
 
 <!-- door:end -->
 
