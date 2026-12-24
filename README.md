@@ -194,6 +194,10 @@ Companion catalogs. The third-party projects above are this list's primary value
 
 <!-- fleet:ecosystem:end -->
 
+## Free lessons from the maintainer
+
+Motion is easy to ask for and hard to judge. [Decide what counts as good before you look](https://starlightintelligence.academy/learn/evaluation?utm_source=github&utm_medium=readme&utm_campaign=motion-skills) is a short interactive lesson on writing the test before the agent starts. It is one of six at [Starlight Academy](https://starlightintelligence.academy/?utm_source=github&utm_medium=readme&utm_campaign=motion-skills), all free and open without an account.
+
 ## Contribution standard
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full pull-request checklist. Open a PR with a primary URL, one-sentence distinct value, current maintenance evidence, license posture, and relevant safety or reduced-motion caveat. New skills must pass `skills-validate` (frontmatter `name` matches folder, `description` ≤ 1024 chars, no private paths) and fresh-checkout installation in Claude Code and Codex.
