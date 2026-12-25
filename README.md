@@ -194,9 +194,11 @@ Companion catalogs. The third-party projects above are this list's primary value
 
 <!-- fleet:ecosystem:end -->
 
-## Free lessons from the maintainer
+## Two free lessons from the maintainer
 
-Motion is easy to ask for and hard to judge. [Decide what counts as good before you look](https://starlightintelligence.academy/learn/evaluation?utm_source=github&utm_medium=readme&utm_campaign=motion-skills) is a short interactive lesson on writing the test before the agent starts. It is one of six at [Starlight Academy](https://starlightintelligence.academy/?utm_source=github&utm_medium=readme&utm_campaign=motion-skills), all free and open without an account.
+In [Can you spot the extra door?](https://starlightintelligence.academy/guides/review-an-ai-storyboard), sketch a twelve-second film in three shots. Trade sketches with another editor and flag the frame that breaks continuity.
+
+Then [write an acceptance test](https://starlightintelligence.academy/learn/evaluation) and save it as `acceptance-test.md`. Adapt it to your next storyboard before you render.
 
 ## Contribution standard
 
