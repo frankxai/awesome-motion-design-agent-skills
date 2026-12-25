@@ -198,6 +198,12 @@ Companion catalogs. The third-party projects above are this list's primary value
 
 <!-- fleet:ecosystem:end -->
 
+## Two free lessons from the maintainer
+
+In [Can you spot the extra door?](https://starlightintelligence.academy/guides/review-an-ai-storyboard), sketch a twelve-second film in three shots. Trade sketches with another editor and flag the frame that breaks continuity.
+
+Then [write an acceptance test](https://starlightintelligence.academy/learn/evaluation) and save it as `acceptance-test.md`. Adapt it to your next storyboard before you render.
+
 ## Contribution standard
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full pull-request checklist. Open a PR with a primary URL, one-sentence distinct value, current maintenance evidence, license posture, and relevant safety or reduced-motion caveat. New skills must pass `skills-validate` (frontmatter `name` matches folder, `description` ≤ 1024 chars, no private paths) and fresh-checkout installation in Claude Code and Codex.
