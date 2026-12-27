@@ -48,7 +48,9 @@ Scan any third-party pack with `NVIDIA/SkillSpector` before it reaches a live pr
 
 <!-- fleet:install:end -->
 
-Explore the interactive easing study · [Inspect the measured skill evidence](docs/skill-verification.md#november-19-verification)
+Open the [interactive easing study](examples/easing-study/index.html) locally to compare how three curves cover the same distance in one second.
+
+[Preview](examples/easing-study/preview.webp) · [Remotion video](examples/easing-study/remotion-landscape.mp4) · [Source and rubric](examples/easing-study/README.md) · [Inspect the measured skill evidence](docs/skill-verification.md#november-19-verification)
 
 <!-- door:start -->
 
