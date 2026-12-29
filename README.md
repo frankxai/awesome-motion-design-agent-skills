@@ -235,3 +235,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full pull-request checklist. Open
 
 Repository metadata (stars, SPDX license, archived state, last push) was pulled from the GitHub API on **2026-10-24**. "Custom license" means GitHub returned no standard SPDX identifier — read the license before adoption. Counts are dated discovery signals, not rankings. Links are checked on every PR and monthly by [Lychee](.github/workflows/link-checker.yml). Nothing here is financial, legal, medical, or safety advice.
 
+The character artwork in this README is not covered by the repository license. See the [artwork notice](assets/readme/NOTICE.md).
