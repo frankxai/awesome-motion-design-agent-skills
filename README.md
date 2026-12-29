@@ -41,7 +41,7 @@ The command above detects your agent and asks which skills to add. Five skills s
 <details>
 <summary>Commands per agent, the Claude Code plugin and .zip downloads</summary>
 
-| Surface | Verified install command                                                                                                                                              | Target path                                    |
+| Surface                                                                                           | Verified install command                                                                                                                                              | Target path                                    |
 | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | **Claude Code** (project-local, all 5 skills)                                                     | `npx --yes skills add frankxai/awesome-motion-design-agent-skills -a claude-code -y`                                                                                  | `./.claude/skills/<name>/SKILL.md`             |
 | **Claude Code** plugin (auto-updating)                                                            | `/plugin marketplace add frankxai/awesome-motion-design-agent-skills` then `/plugin install motion-design-studio@frankx-motion`                                       | Claude Code plugin cache                       |
