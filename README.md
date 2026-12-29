@@ -1,28 +1,45 @@
 # Awesome Motion Design Agent Skills [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 <!-- fleet:hero:start -->
-<p align="center"><img src="assets/banner.png" width="100%" alt="Awesome Motion Design Agent Skills — Interface motion, cinematic web and programmatic video — installable in one line."></p>
+<p align="center">
+  <img src="assets/readme/hero.webp" width="100%" alt="Mini Frank turns a hand-cranked flip-book viewer beside a canal while a rust-coloured robot feeds it the next frame">
+</p>
 <!-- fleet:hero:end -->
 
 [![Stars](https://img.shields.io/github/stars/frankxai/awesome-motion-design-agent-skills?style=flat)](https://github.com/frankxai/awesome-motion-design-agent-skills) [![Last commit](https://img.shields.io/github/last-commit/frankxai/awesome-motion-design-agent-skills?style=flat)](https://github.com/frankxai/awesome-motion-design-agent-skills/commits/main) [![License: CC0](https://img.shields.io/badge/license-CC0--1.0-lightgrey?style=flat)](LICENSE)
 
-<!-- fleet:install-badges:start -->
+> Five installable motion skills for coding agents, and a checked catalog of the tools behind them: GSAP, Motion, Remotion, Rive, Lottie and 3D.
 
-![Install: any agent](https://img.shields.io/badge/npx%20skills%20add-any%20agent-000000?style=for-the-badge&logo=npm) ![skills.sh](https://img.shields.io/badge/skills.sh-frankxai-06b6d4?style=for-the-badge) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://code.claude.com/docs/en/discover-plugins) [![Download for Claude.ai](https://img.shields.io/badge/Claude.ai%20%2F%20Cowork-download%20.zip-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://github.com/frankxai/awesome-motion-design-agent-skills/releases)
+<p align="center">
+  <img src="assets/readme/claude-code.svg" height="36" alt="Claude Code">
+  <img src="assets/readme/codex.svg" height="36" alt="Codex">
+  <img src="assets/readme/cursor.svg" height="36" alt="Cursor">
+  <img src="assets/readme/copilot.svg" height="36" alt="GitHub Copilot">
+  <img src="assets/readme/gemini-cli.svg" height="36" alt="Gemini CLI">
+</p>
 
-<!-- fleet:install-badges:end -->
+```bash
+npx skills add frankxai/awesome-motion-design-agent-skills
+```
 
-> Five installable `SKILL.md` workflows and a curated catalog of GSAP, Motion, Remotion, Rive, Lottie, and 3D tools for AI coding agents in Claude Code, Codex, Cursor, and Copilot.
+<p align="center">
+  <img src="assets/readme/easing.svg" width="100%" alt="Four easing curves cover the same distance in the same time. Dots mark equal time steps, so wide gaps mean fast movement.">
+</p>
+
+The same distance in the same time, on four curves. Dots mark equal time steps. The skills start occasional interface transitions at 150 to 250 ms on an ease-out curve, and design the reduced-motion version before the animation.
 
 Every entry links to its primary source and carries a dated pulse. Companion FrankX lists sit at the end, never in front.
 
-**Doctrine:** static hierarchy first. Animate only to clarify state or narrative. Design the reduced-motion path — don't just disable it. Verify on real devices.
+**How the skills work:** set the static layout first. Animate only to explain a change of state or to tell the story. Design the reduced-motion path. Check on real devices.
 
 <!-- fleet:install:start -->
 
 ## Install
 
-Five skills ship in [`skills/`](skills) as open-standard `SKILL.md` folders, verified on fresh checkouts for **Claude Code** and **Codex**.
+The command above detects your agent and asks which skills to add. Five skills ship in [`skills/`](skills) as open-standard `SKILL.md` folders, verified on fresh checkouts for **Claude Code** and **Codex**.
+
+<details>
+<summary>Commands per agent, the Claude Code plugin and .zip downloads</summary>
 
 | Surface                                                                                           | Verified install command                                                                                                                                              | Target path                                    |
 | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
@@ -32,6 +49,8 @@ Five skills ship in [`skills/`](skills) as open-standard `SKILL.md` folders, ver
 | **One skill** (`claude-code`, `codex`, `cursor`, `github-copilot`, `gemini-cli`; `-g` for global) | `npx --yes skills add frankxai/awesome-motion-design-agent-skills --skill web-motion-auditor -a claude-code -y`                                                       | `./.claude/skills/web-motion-auditor/SKILL.md` |
 | **Claude.ai · Claude Desktop · Cowork**                                                           | Download a `.zip` from the [rolling release](https://github.com/frankxai/awesome-motion-design-agent-skills/releases/tag/skills-latest) and upload in Skills settings | Uploaded workspace skill                       |
 | **GitHub Copilot** (cloud agent, CLI, VS Code)                                                    | `npx --yes skills add frankxai/awesome-motion-design-agent-skills -a github-copilot -y` (or copy `skills/<name>/` into `.github/skills/`)                             | `./.github/skills/<name>/SKILL.md`             |
+
+</details>
 
 Verify on a fresh checkout:
 
@@ -216,3 +235,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full pull-request checklist. Open
 
 Repository metadata (stars, SPDX license, archived state, last push) was pulled from the GitHub API on **2026-10-24**. "Custom license" means GitHub returned no standard SPDX identifier — read the license before adoption. Counts are dated discovery signals, not rankings. Links are checked on every PR and monthly by [Lychee](.github/workflows/link-checker.yml). Nothing here is financial, legal, medical, or safety advice.
 
+The character artwork in this README is not covered by the repository license. See the [artwork notice](assets/readme/NOTICE.md).
