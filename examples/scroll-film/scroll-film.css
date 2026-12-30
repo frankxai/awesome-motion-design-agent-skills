@@ -1,0 +1,5 @@
+.film { height: var(--length, 300svh); position: relative; }
+.film-stage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.film-stage canvas, .film-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Still page: no script, reduced motion, or data saver. */
+.film:not(.is-playing) { height: 100svh; }
