@@ -13,6 +13,7 @@ header p{font-size:22px;margin-top:18px;color:#0d0f1ab0}
 .card{border:0;text-align:left;border-radius:28px;cursor:pointer;font-family:InterV,system-ui;overflow:hidden;color:var(--ink)}
 .card .name{position:absolute;left:32px;bottom:32px;right:24px;font-size:34px;font-weight:800;letter-spacing:-0.03em;line-height:1.05;transform-origin:0 100%}
 .card .body{position:absolute;left:56px;top:56px;width:760px;font-size:36px;line-height:1.35;font-weight:500;opacity:0}
+.card .cmd{position:absolute;left:56px;top:300px;width:968px;padding:30px;border-radius:18px;background:var(--ink);color:var(--cream);font-size:19px;opacity:0}
 .card .close{position:absolute;right:28px;top:28px;font:600 18px InterV;border:2px solid currentColor;border-radius:99px;padding:10px 20px;opacity:0}
 #veil{left:0;top:0;width:1440px;height:900px;background:var(--ink);opacity:0;pointer-events:none}
 #cursor{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);background:#ffffffaa;z-index:30;left:-17px;top:-17px;pointer-events:none}
@@ -31,16 +32,15 @@ const data=[
  ["generative-media-director","Choose a generation route and keep the source record.","#c7b4ff"]];
 const rects=[[64,300,536,250],[624,300,752,250],[64,574,424,262],[512,574,424,262],[960,574,416,262]];
 const big=[180,110,1080,680];
-$("#grid").innerHTML=data.map(([n,d,c],i)=>`<button class="a card" data-i="${i}" style="background:${c}"><span class="name">${n}</span><span class="body">${d}</span><span class="close">Close</span></button>`).join("");
+$("#grid").innerHTML=data.map(([n,d,c],i)=>`<button class="a card" data-i="${i}" style="background:${c}"><span class="name">${n}</span><span class="body">${d}</span><span class="cmd mono">npx skills add frankxai/awesome-motion-design-agent-skills --skill ${n}</span><span class="close">Close</span></button>`).join("");
 const cards=$$(".card"),veil=$("#veil"),cursor=$("#cursor");
-function draw(active,p,intro=1,t=9){
+function draw(active,p){
   cards.forEach((c,i)=>{
     const on=i===active?p:0, [x,y,w,h]=rects[i].map((v,k)=>lerp(v,big[k],on));
     Object.assign(c.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px",zIndex:on>0?20:1});
-    const e=intro===1?1:seg(t,0.1+i*0.08,0.8+i*0.08);
-    set(c,{y:(1-e)*60,o:e});
     set($(".name",c),{s:lerp(1,1.9,on)});
     $(".body",c).style.opacity=seg(on,0.65,1);
+    $(".cmd",c).style.opacity=seg(on,0.65,1);
     $(".close",c).style.opacity=seg(on,0.65,1);
   });
   veil.style.opacity=p*0.55;
@@ -50,7 +50,7 @@ const path=[[0,1100,880],[1.1,330,430],[3.1,1210,152],[4.6,720,700],[6.6,1210,15
 function tour(t){
   const first=seg(t,1.35,1.95,ease.inOut)-seg(t,3.35,3.85,ease.inOut);
   const second=seg(t,4.85,5.45,ease.inOut)-seg(t,6.85,7.35,ease.inOut);
-  draw(t<4.3?0:3,t<4.3?first:second,0,t);
+  draw(t<4.3?0:3,t<4.3?first:second);
   let i=path.findLastIndex(k=>k[0]<=t); i=Math.min(i,path.length-2);
   const [a,x0,y0]=path[i],[b,x1,y1]=path[i+1], m=seg(t,a+0.15,b,ease.inOut);
   const press=[1.3,3.3,4.8,6.8].some(k=>Math.abs(t-k)<0.09);

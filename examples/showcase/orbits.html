@@ -6,7 +6,7 @@
 <title>Web: a year, by planet</title>
 <link rel="stylesheet" href="base.css">
 <style>
-#stage{width:1440px;height:900px;background:radial-gradient(900px 700px at 74% 54%,#202a5c,#090b16 70%);color:var(--cream)}
+#stage{width:1440px;height:900px;background:radial-gradient(900px 700px at 70% 54%,#202a5c,#090b16 70%);color:var(--cream)}
 nav{left:64px;right:64px;top:34px;display:flex;justify-content:space-between;font-size:18px;font-weight:600;border-bottom:1px solid #fff2;padding-bottom:22px}
 h1{left:64px;top:196px;font-size:128px}
 h1 span{display:block;overflow:hidden;padding-bottom:10px}
@@ -17,12 +17,12 @@ h1 i{display:block;font-style:normal}
 .ring{border:1px solid #f4f0e82e;border-radius:50%}
 .planet{border-radius:50%}
 .tag{font:400 16px Mono;white-space:nowrap}
-#sun{left:1000px;top:448px;width:80px;height:80px;border-radius:50%;background:radial-gradient(#ffe3b0,#ff8a65 60%,#ff8a6500 72%);transform-origin:center}
+#sun{left:970px;top:448px;width:80px;height:80px;border-radius:50%;background:radial-gradient(#ffe3b0,#ff8a65 60%,#ff8a6500 72%);transform-origin:center}
 </style></head>
 <body><main id="stage" aria-label="Animated landing page: four planets orbit at their real relative speeds">
 <nav class="a"><span>Orbit atlas</span><span>Mercury · Venus · Earth · Mars</span></nav>
 <h1 class="a"><span><i>A year,</i></span><span><i>by planet.</i></span></h1>
-<p id="lead" class="a">Each dot moves at its true relative speed. While Mars goes round once, Mercury passes nearly eight times. Sizes and distances are not to scale.</p>
+<p id="lead" class="a">Each dot moves at its true relative speed. While Mars goes round once, Mercury goes round nearly eight times. Sizes and distances are not to scale.</p>
 <div id="orbits"></div><span class="a" id="sun"></span>
 <div id="day" class="a"><span id="n">0</span><small>Earth days elapsed</small></div>
 </main>
@@ -30,12 +30,10 @@ h1 i{display:block;font-style:normal}
 import {mount,seg,ease,$,$$,set,lerp} from "./lib.js";
 // Sidereal periods in Earth days.
 const planets=[["Mercury",87.97,108,16,"#c9c2b8"],["Venus",224.70,180,24,"#f2c07b"],["Earth",365.26,258,26,"#6fa8ff"],["Mars",686.98,338,20,"#ff7a55"]];
-const cx=1040,cy=488,D=10;
+const cx=1010,cy=488,D=10;
 $("#orbits").innerHTML=planets.map(([n,,r,d,c])=>`<span class="a ring" style="left:${cx-r}px;top:${cy-r}px;width:${2*r}px;height:${2*r}px"></span>`).join("")+planets.map(([n,,r,d,c])=>`<span class="a planet" style="left:${-d/2}px;top:${-d/2}px;width:${d}px;height:${d}px;background:${c};box-shadow:0 0 28px ${c}"></span><span class="a tag" style="left:0;top:0;color:${c}">${n}</span>`).join("");
-const rings=$$(".ring"),dots=$$(".planet"),tags=$$(".tag"),lines=$$("h1 i"),n=$("#n"),sun=$("#sun");
+const rings=$$(".ring"),dots=$$(".planet"),tags=$$(".tag"),n=$("#n"),sun=$("#sun");
 mount({w:1440,h:900,duration:D,poster:3.2,render(t){
-  lines.forEach((el,i)=>set(el,{y:lerp(150,0,seg(t,0.1+i*0.12,0.9+i*0.12))}));
-  set($("#lead"),{y:lerp(24,0,seg(t,0.45,1.1)),o:seg(t,0.45,1.1)});
   set(sun,{s:seg(t,0,0.8,ease.back)*(1+0.04*Math.sin(t*Math.PI*0.8))});
   const days=686.98*(t/D);
   n.textContent=Math.floor(days);

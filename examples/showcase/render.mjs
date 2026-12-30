@@ -23,7 +23,7 @@ const server = createServer(async (req, res) => {
 const base = "http://localhost:4173";
 // name, width, height, seconds, preview width, frames per second
 const samples = [
-  ["reel", 1080, 1920, 8, 432, 15], ["principles", 1080, 1350, 9, 540, 15], ["launch", 1080, 1080, 7, 540, 15],
+  ["reel", 1080, 1920, 8, 432, 15], ["principles", 1080, 1350, 9, 540, 15], ["launch", 1080, 1080, 6, 540, 15],
   ["orbits", 1440, 900, 10, 960, 12], ["catalogue", 1440, 900, 8, 960, 15], ["hero", 1600, 720, 8, 1600, 12],
 ];
 const ffmpeg = (...args) => execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...args]);

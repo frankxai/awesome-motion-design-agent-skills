@@ -22,7 +22,7 @@ h1 i{display:block;font-style:normal}
 <script type="module">
 import {mount,$,$$} from "./lib.js";
 // name, design width and height, box on the hero (x, y, width, height), own loop length.
-const shots=[["orbits",1440,900,560,40,672,420,10],["launch",1080,1080,560,480,200,200,7],["principles",1080,1350,776,480,160,200,9],["catalogue",1440,900,952,480,280,175,8],["reel",1080,1920,1260,66,292,519,8]];
+const shots=[["orbits",1440,900,560,40,672,420,10],["launch",1080,1080,560,480,200,200,6],["principles",1080,1350,776,480,160,200,9],["catalogue",1440,900,952,480,280,175,8],["reel",1080,1920,1256,75,320,569,8]];
 $("#wall").innerHTML=shots.map(([n,w,h,x,y,bw,bh])=>`<div class="a shot" style="left:${x}px;top:${y}px;width:${bw}px;height:${bh}px"><iframe tabindex="-1" title="${n}" src="${n}.html?capture" style="width:${w}px;height:${h}px;transform:scale(${bw/w})"></iframe></div>`).join("");
 const frames=$$("iframe");
 await Promise.all(frames.map(f=>new Promise(done=>{
@@ -32,6 +32,7 @@ await Promise.all(frames.map(f=>new Promise(done=>{
 const D=8;
 mount({w:1600,h:720,duration:D,poster:3.4,render(t){
   // Each sample is stretched to the hero's loop, so nothing jumps at the seam.
-  frames.forEach((f,i)=>f.contentWindow.sample.seek((t/D)*shots[i][7]));
+  const u=(t+3.2)%D;
+  frames.forEach((f,i)=>f.contentWindow.sample.seek((u/D)*shots[i][7]));
 }});
 </script></body></html>
