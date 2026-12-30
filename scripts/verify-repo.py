@@ -55,7 +55,7 @@ for asset in sorted((root / "assets").iterdir()):
 
 # 4. Validate internal Markdown links
 for md in sorted(root.rglob("*.md")):
-    if ".git" in md.parts:
+    if ".git" in md.parts or "node_modules" in md.parts:
         continue
     text = md.read_text(encoding="utf-8", errors="ignore")
     for m in re.finditer(r"\[[^\]]*\]\(([^)]+)\)", text):
@@ -69,7 +69,7 @@ for md in sorted(root.rglob("*.md")):
 # 5. Validate public-safety (no local machine paths and no Higgsfield references)
 leak = re.compile(r"[A-Za-z]:\\Users\\|/Users/[A-Za-z]+/|/home/[a-z]+/")
 for f in sorted(root.rglob("*")):
-    if f.is_file() and f.suffix in {".md", ".json", ".yml", ".yaml"} and ".git" not in f.parts:
+    if f.is_file() and f.suffix in {".md", ".json", ".yml", ".yaml"} and ".git" not in f.parts and "node_modules" not in f.parts:
         for i, line in enumerate(f.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
             if leak.search(line):
                 errs.append(f"{f.relative_to(root)}:{i}: private local path")
