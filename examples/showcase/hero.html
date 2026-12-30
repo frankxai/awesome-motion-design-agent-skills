@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion design, applied</title>
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{width:1600px;height:720px;background:var(--ink);color:var(--cream)}
+h1{left:64px;top:150px;font-size:96px}
+h1 i{display:block;font-style:normal}
+#sub{left:64px;top:478px;width:430px;font-size:26px;line-height:1.45;color:#f4f0e8cc}
+.shot{overflow:hidden;border-radius:18px;background:#000;box-shadow:0 24px 60px #0009,0 0 0 1px #fff2}
+.shot iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+</style>
+</head>
+<body><main id="stage" aria-label="Five motion samples playing together: a web page, three social formats and a catalogue interaction">
+<h1 class="a"><i>Motion</i><i>design,</i><i style="color:var(--coral)">applied.</i></h1>
+<p id="sub" class="a">Social video, posts and web pages built in code, with the source for every frame.</p>
+<div id="wall"></div>
+</main>
+<script type="module">
+import {mount,$,$$} from "./lib.js";
+// name, design width and height, box on the hero (x, y, width, height), own loop length.
+const shots=[["orbits",1440,900,560,40,672,420,10],["launch",1080,1080,560,480,200,200,7],["principles",1080,1350,776,480,160,200,9],["catalogue",1440,900,952,480,280,175,8],["reel",1080,1920,1260,66,292,519,8]];
+$("#wall").innerHTML=shots.map(([n,w,h,x,y,bw,bh])=>`<div class="a shot" style="left:${x}px;top:${y}px;width:${bw}px;height:${bh}px"><iframe tabindex="-1" title="${n}" src="${n}.html?capture" style="width:${w}px;height:${h}px;transform:scale(${bw/w})"></iframe></div>`).join("");
+const frames=$$("iframe");
+await Promise.all(frames.map(f=>new Promise(done=>{
+  const check=()=>f.contentWindow.sample?f.contentDocument.fonts.ready.then(done):setTimeout(check,50);
+  check();
+})));
+const D=8;
+mount({w:1600,h:720,duration:D,poster:3.4,render(t){
+  // Each sample is stretched to the hero's loop, so nothing jumps at the seam.
+  frames.forEach((f,i)=>f.contentWindow.sample.seek((t/D)*shots[i][7]));
+}});
+</script></body></html>
