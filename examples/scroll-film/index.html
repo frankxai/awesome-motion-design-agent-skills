@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll film</title>
+<meta name="description" content="Scrolling plays a solar eclipse, made of 40 pictures and no library.">
+<link rel="stylesheet" href="scroll-film.css">
+<style>
+  body { margin: 0; background: #05060a; color: #f1ede4; font: 500 1.125rem/1.5 ui-sans-serif, system-ui, sans-serif; }
+  h1, .film p { position: absolute; margin: 0; left: max(1.5rem, 5vw); right: 1.5rem; }
+  h1 { top: 12svh; font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.035em; font-weight: 600; max-width: 9ch; }
+  .film p { bottom: 12svh; max-width: 28ch; font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.35; text-wrap: balance; }
+  /* Each line is on screen for its part of the film. --p goes from 0 to 1. */
+  .film.is-playing p { opacity: calc(clamp(0, (var(--p) - var(--from)) * 12, 1) * clamp(0, (var(--to) - var(--p)) * 12, 1)); }
+  /* The still picture shows the middle of the film, so it keeps the middle line. */
+  .film:not(.is-playing) p:not(.for-still) { display: none; }
+  main { max-width: 38rem; padding: 20vh max(1.5rem, 5vw); }
+  main h2 { font-size: 2rem; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 1rem; }
+  a { color: #f3c98b; }
+</style>
+</head>
+<body>
+<section class="film" data-frames="frames/f-{n}.webp" data-count="40" style="--length: 400svh">
+  <div class="film-stage">
+    <img class="film-still" src="frames/f-021.webp" alt="The Moon covers the Sun. A thin ring of light stays visible around it.">
+    <h1>Scroll into the shadow</h1>
+    <p style="--from: -.1; --to: .3">The Moon takes the first bite out of the Sun.</p>
+    <p class="for-still" style="--from: .38; --to: .64">For a short while the day is gone.</p>
+    <p style="--from: .74; --to: 1.2">Then the light comes back on the other side.</p>
+  </div>
+</section>
+<main>
+  <h2>You moved the Moon</h2>
+  <p>The scroll bar chose which of 40 pictures you saw. There is no video and no library. With reduced motion on, the page shows one picture and its line.</p>
+</main>
+<script src="scroll-film.js"></script>
+</body>
+</html>

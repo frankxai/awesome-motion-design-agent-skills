@@ -71,6 +71,14 @@ Explore the interactive easing study · [Inspect the measured skill evidence](do
 
 <!-- door:start -->
 
+## Try one: a film you play by scrolling
+
+[![The Moon slides over the Sun until only a thin ring of light is left, then moves on.](examples/scroll-film/preview.webp)](examples/scroll-film/README.md)
+
+[Copy the scroll film](examples/scroll-film/README.md) into your own page. It is two small files with no library, plus a prompt for your coding agent. It also works on a phone, with reduced motion and without JavaScript.
+
+**Coming next:** the Art Direction Kit, a paid set of three finished sites that your agent adapts to your brand. [Get an email when it opens](https://www.frankx.ai/waitlist?source=awesome-motion-design-agent-skills&intent=art-direction-kit&utm_source=github&utm_medium=readme&utm_campaign=awesome-motion-design-agent-skills). This is the general FrankX launch list, and it asks for your name and email.
+
 > **Free to use:** The five motion skills here are released under CC0-1.0. The rolling release is updated in place without a GitHub notification, so check its date for new versions. To suggest the next skill, [open an issue](https://github.com/frankxai/awesome-motion-design-agent-skills/issues/new).
 
 <!-- door:end -->
