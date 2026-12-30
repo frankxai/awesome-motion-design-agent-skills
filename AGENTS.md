@@ -53,3 +53,15 @@ For any website, app, landing page, dashboard, brand surface, visual asset, moti
 
 Repo-local instructions remain authoritative when stricter.
 <!-- PREMIUM-WEB-OS:END -->
+
+## Commands
+
+- No install step: Python 3 standard library only.
+- Verify the skill packages: `python3 scripts/verify-skill-packages.py`.
+- Test: `python3 -m unittest discover -s tests -p 'test_*.py' -v`.
+
+## Review policy
+
+- The maker is never the checker. A pull request written by Claude is reviewed at its exact head SHA by a different provider, Codex by default (`@codex review`), before anyone merges it.
+- A Claude review of Claude's own work is useful feedback. It never counts as the independent review.
+- Changes to money, auth, permissions, migrations, secrets or workflows wait for the maintainer.
