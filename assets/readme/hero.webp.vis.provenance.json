@@ -1,0 +1,23 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "asset_id": "awesome-motion-design-agent-skills-readme-hero",
+  "image_path": "assets/readme/hero.webp",
+  "source_method": "crop-of-existing-generated-image",
+  "provider": "OpenAI",
+  "model": "ChatGPT image generation (exact model not recorded in the export)",
+  "prompt": null,
+  "prompt_note": "Not recovered. The image comes from the owner's ChatGPT export of 2026-11-28.",
+  "source_sha256": "d7d4350117cc2481cc0346b2c9fc00d6f1e09f3d2768615a3d335cccfcf4fa63",
+  "sha256": "8ae1e8681c0013575e2ff8371fa0a6f3bbe7a855eb71914f12dfd2e7ef7e6d58",
+  "alt": "Mini Frank turns a hand-cranked flip-book viewer beside a canal while a rust-coloured robot feeds it the next frame",
+  "viewport": {
+    "width": 1600,
+    "height": 720
+  },
+  "rights_status": "generated-owned",
+  "rights": "All rights reserved, Frank Riemer. Not covered by the repository license. See assets/readme/NOTICE.md",
+  "agent": {
+    "coding_agent": "claude-code"
+  },
+  "timestamp": "2026-12-29T00:00:00Z"
+}
