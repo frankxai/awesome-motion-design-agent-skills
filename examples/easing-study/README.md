@@ -6,6 +6,22 @@ Open [index.html](index.html) from a local checkout. Compare three curves over e
 
 The page runs without a package install, account, web server or external asset. Selecting a curve updates its plot, equation and interpretation immediately. The reduced-motion presentation keeps the complete trajectory visible. A static curve and written comparison remain readable when JavaScript is disabled.
 
+The [nine-second Remotion capture](remotion-landscape.mp4) shows all three curves in sequence. This silent CC0 export uses the original vectors in [study.js](study.js) and the Remotion adapter in [render.py](render.py). The December 27, 2026 render decoded all 216 frames at 1280 × 720. The largest marker error across 18 samples was 0.84 pixels. Its SHA-256 is `0cb4e905238de724295ca6e9a8f73d887f664a03948857b9751b39baf39e5ccd`.
+
+## Motion quality
+
+The interactive study scores **18/21** in a self-assessment using the [motion quality rubric](../../rubrics/motion-quality-rubric.md).
+
+| Category | Score | Evidence |
+| --- | ---: | --- |
+| Purpose | 3 | Equal time steps reveal how easing changes speed. |
+| Timing | 3 | Each run takes one second and switching curves interrupts playback. |
+| Hierarchy | 2 | The orange marker guides attention along the selected curve. |
+| Brand Fit | 2 | The blue plot and orange marker carry through to the film. |
+| Accessibility | 3 | Keyboard controls and a static trajectory preserve the comparison with reduced motion. |
+| Performance | 2 | Desktop Chromium measured a 16.7 ms median frame interval. Phone testing used emulation. |
+| Implementation | 3 | Both renderers share the tested curve functions with the browser. |
+
 ## How the study works
 
 [study.js](study.js) owns the three functions, vector artwork and nine-second film. Each film plate lasts three seconds. At 0.72 seconds the orange marker begins a one-second journey. The last position holds until the next plate. The lower ruler uses equal physical distances so an editor can detect timing mistakes in the encoded output. Portrait uses a stacked composition and landscape uses a two-column composition.
