@@ -7,11 +7,11 @@
   "model": "claude-sonnet-5-6",
   "prompt": "Replace the README image that makes no sense and add applied motion design samples: social media content and web design.",
   "prompt_note": "No image model was used. The pixels are drawn by examples/showcase/principles.html and captured by render.mjs.",
-  "sha256": "053e735722da1fa3e60fac3316540456b88ec46415811dcf420abfc0381ddbe0",
+  "sha256": "8f3075cb1b1c12f1f99bc84c6805da2f2649f153baf49f9c60dc28e5a6af1d38",
   "rights_status": "generated-owned",
   "rights": "CC0-1.0; embedded fonts keep their SIL Open Font Licence.",
   "agent": {
     "coding_agent": "claude-code"
   },
-  "timestamp": "2026-12-30T19:32:05Z"
+  "timestamp": "2026-12-30T19:36:55Z"
 }
