@@ -34,38 +34,43 @@ const rects=[[64,300,536,250],[624,300,752,250],[64,574,424,262],[512,574,424,26
 const big=[180,110,1080,680];
 $("#grid").innerHTML=data.map(([n,d,c],i)=>`<button class="a card" data-i="${i}" style="background:${c}"><span class="name">${n}</span><span class="body">${d}</span><span class="cmd mono">npx skills add frankxai/awesome-motion-design-agent-skills --skill ${n}</span><span class="close">Close</span></button>`).join("");
 const cards=$$(".card"),veil=$("#veil"),cursor=$("#cursor");
-function draw(active,p){
+// What is on screen. The tour writes it and the visitor picks up from it.
+const open=cards.map(()=>0);
+let wanted=-1,manual=false;
+function draw(){
   cards.forEach((c,i)=>{
-    const on=i===active?p:0, [x,y,w,h]=rects[i].map((v,k)=>lerp(v,big[k],on));
-    Object.assign(c.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px",zIndex:on>0?20:1});
+    const on=open[i], [x,y,w,h]=rects[i].map((v,k)=>lerp(v,big[k],on));
+    Object.assign(c.style,{left:x+"px",top:y+"px",width:w+"px",height:h+"px",zIndex:i===wanted?21:on>0?20:1});
     set($(".name",c),{s:lerp(1,1.9,on)});
     $(".body",c).style.opacity=seg(on,0.65,1);
     $(".cmd",c).style.opacity=seg(on,0.65,1);
     $(".close",c).style.opacity=seg(on,0.65,1);
   });
-  veil.style.opacity=p*0.55;
+  veil.style.opacity=Math.max(...open)*0.55;
 }
 // Scripted tour used by the capture: open two cards, close each.
 const path=[[0,1100,880],[1.1,330,430],[3.1,1210,152],[4.6,720,700],[6.6,1210,152],[8,1100,880]];
 function tour(t){
   const first=seg(t,1.35,1.95,ease.inOut)-seg(t,3.35,3.85,ease.inOut);
   const second=seg(t,4.85,5.45,ease.inOut)-seg(t,6.85,7.35,ease.inOut);
-  draw(t<4.3?0:3,t<4.3?first:second);
+  open.fill(0); open[0]=first; open[3]=second; draw();
   let i=path.findLastIndex(k=>k[0]<=t); i=Math.min(i,path.length-2);
   const [a,x0,y0]=path[i],[b,x1,y1]=path[i+1], m=seg(t,a+0.15,b,ease.inOut);
   const press=[1.3,3.3,4.8,6.8].some(k=>Math.abs(t-k)<0.09);
   set(cursor,{x:lerp(x0,x1,m),y:lerp(y0,y1,m),s:press?0.7:1});
 }
 // Live use: a click or Escape only changes the target, so it can be reversed mid-way.
-let active=0,p=0,target=0,manual=false;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const open=(i)=>{ if(p<0.01) active=i; target=1; };
-const take=()=>{ manual=true; cursor.style.display="none"; };
-cards.forEach((c,i)=>c.addEventListener("click",()=>{take(); (target&&active===i)?target=0:open(i);}));
-addEventListener("keydown",e=>{ if(e.key==="Escape"){take(); target=0;} });
+// While a card is open, the ones behind it leave the tab order.
+const want=(i)=>{ wanted=i; cards.forEach((c,k)=>{ c.inert=i>=0&&k!==i; c.setAttribute("aria-expanded",k===i); }); };
+const take=()=>{ if(manual)return; manual=true; cursor.style.display="none"; want(open.findIndex(v=>v>=0.5)); };
+cards.forEach((c,i)=>c.addEventListener("click",()=>{ take(); want(wanted===i?-1:i); }));
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ take(); want(-1); } });
 const capture=new URLSearchParams(location.search).has("capture");
 mount({w:1440,h:900,duration:8,poster:2.6,
   render:(t)=>{ if(!manual) tour(t); },
-  live:(dt)=>{ if(!manual)return; p=reduced?target:p+(target-p)*Math.min(1,dt*12); if(Math.abs(target-p)<0.002)p=target; draw(active,p); }});
-if(!capture&&reduced){ take(); draw(0,0); }
+  live:(dt)=>{ if(!manual)return;
+    open.forEach((p,i)=>{ const to=i===wanted?1:0, next=reduced?to:p+(to-p)*Math.min(1,dt*12); open[i]=Math.abs(to-next)<0.002?to:next; });
+    draw(); }});
+if(!capture&&reduced){ take(); open.fill(0); want(-1); draw(); }
 </script></body></html>

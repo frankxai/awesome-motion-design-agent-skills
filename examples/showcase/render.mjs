@@ -81,6 +81,22 @@ await card.press("Enter");
 await page.waitForTimeout(900);
 assert.equal(Math.round((await card.boundingBox()).width), 1080);
 await page.screenshot({ path: path.join(work, "catalogue-open.png") });
+// The cards behind an open one cannot be reached, and another opens even while this one is closing.
+const other = page.locator(".card").nth(0);
+assert.equal(await other.evaluate((c) => c.inert), true);
+await page.keyboard.press("Escape");
+await other.dispatchEvent("click");
+await page.waitForTimeout(900);
+assert.equal(Math.round((await other.boundingBox()).width), 1080);
+assert.equal(Math.round((await card.boundingBox()).width), 752);
+// Taking over during the scripted tour closes from what is on screen, without a jump.
+const tour = await open(`${base}/catalogue.html`, { viewport: { width: 1440, height: 900 } });
+await tour.waitForFunction(() => document.querySelector(".card").offsetWidth === 1080);
+const width = await tour.evaluate(() => new Promise((done) => {
+  dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+  requestAnimationFrame(() => done(document.querySelector(".card").offsetWidth));
+}));
+assert.ok(width > 700 && width < 1080, `tour takeover jumped to ${width}px`);
 await browser.close();
 server.close();
 assert.deepEqual(errors, []);
