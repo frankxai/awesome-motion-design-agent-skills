@@ -26,7 +26,7 @@ const skills=[["motion-director","choreography"],["web-motion-auditor","review"]
 $("#cards").innerHTML=skills.map(([n,d],i)=>`<div class="a card" style="top:${370+i*106}px">${n}<small>${d}</small></div>`).join("");
 const cards=$$(".card"),typed=$("#typed"),caret=$("#caret");
 mount({w:1080,h:1080,duration:6,poster:4,render(t){
-  const gone=seg(t,5.45,5.95,ease.in);
+  const gone=seg(t,5.35,5.85,ease.in);
   typed.textContent=cmd.slice(0,Math.round(seg(t,0.2,1.3,ease.linear)*cmd.length));
   typed.style.opacity=1-gone;
   caret.style.opacity=t>1.3&&Math.floor(t*2)%2?0:1;

@@ -34,7 +34,7 @@ const cx=1010,cy=488,D=10;
 $("#orbits").innerHTML=planets.map(([n,,r,d,c])=>`<span class="a ring" style="left:${cx-r}px;top:${cy-r}px;width:${2*r}px;height:${2*r}px"></span>`).join("")+planets.map(([n,,r,d,c])=>`<span class="a planet" style="left:${-d/2}px;top:${-d/2}px;width:${d}px;height:${d}px;background:${c};box-shadow:0 0 28px ${c}"></span><span class="a tag" style="left:0;top:0;color:${c}">${n}</span>`).join("");
 const rings=$$(".ring"),dots=$$(".planet"),tags=$$(".tag"),n=$("#n"),sun=$("#sun");
 mount({w:1440,h:900,duration:D,poster:3.2,render(t){
-  const out=seg(t,D-0.35,D,ease.in); // soft cut at the loop point
+  const out=seg(t,D-0.45,D-0.1,ease.in); // gone before the last 12 fps frame
   set(sun,{s:seg(t,0,0.8,ease.back)*(1+0.04*Math.sin(t*Math.PI*0.8))*(1-out)});
   const days=686.98*(t/D);
   n.textContent=Math.floor(days);
