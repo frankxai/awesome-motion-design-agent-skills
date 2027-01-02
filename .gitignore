@@ -24,3 +24,4 @@ link-checker-report.txt
 
 # Local checkpoint patches
 .asph-wip/
+examples/showcase/out/

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "asset_id": "awesome-motion-design-showcase-hero",
+  "image_path": "examples/showcase/renders/hero.webp",
+  "source_method": "code-rendered",
+  "provider": "Anthropic",
+  "model": "claude-sonnet-5-6",
+  "prompt": "Replace the README image that makes no sense and add applied motion design samples: social media content and web design.",
+  "prompt_note": "No image model was used. The pixels are drawn by examples/showcase/hero.html and captured by render.mjs.",
+  "sha256": "f9a00dc0ba904721ff76a277b3e74a18dae292acea751c974a7290b952baaa13",
+  "rights_status": "generated-owned",
+  "rights": "CC0-1.0; embedded fonts keep their SIL Open Font Licence.",
+  "agent": {
+    "coding_agent": "claude-code"
+  },
+  "timestamp": "2026-12-31T14:38:59Z"
+}

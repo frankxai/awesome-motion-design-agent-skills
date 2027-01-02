@@ -1,0 +1,49 @@
+name: Showcase render
+
+# Renders examples/showcase frame by frame and checks the live pages. Read-only: results are an artifact.
+on:
+  pull_request:
+    paths: ["examples/showcase/**", ".github/workflows/showcase-render.yml"]
+  push:
+    branches: ["agent/claude/motion-samples"]
+    paths: ["examples/showcase/**", ".github/workflows/showcase-render.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: showcase-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Tools and fonts (Inter and JetBrains Mono, both OFL)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm install --prefix "$RUNNER_TEMP/deps" --no-save playwright@1 @fontsource-variable/inter@5 @fontsource/jetbrains-mono@5
+          "$RUNNER_TEMP/deps/node_modules/.bin/playwright" install --with-deps chromium
+          fonts=examples/showcase/fonts
+          src="$RUNNER_TEMP/deps/node_modules"
+          mkdir -p $fonts
+          cp $src/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 $fonts/inter.woff2
+          cp $src/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2 $fonts/mono.woff2
+          cat $src/@fontsource-variable/inter/LICENSE $src/@fontsource/jetbrains-mono/LICENSE > $fonts/OFL.txt
+      - name: Render and check
+        run: MODULES="$RUNNER_TEMP/deps/node_modules" node examples/showcase/render.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: showcase
+          path: |
+            examples/showcase/renders
+            examples/showcase/fonts
+            examples/showcase/out/*.mp4
+            examples/showcase/out/*.png

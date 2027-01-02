@@ -2,7 +2,7 @@
 
 <!-- fleet:hero:start -->
 <p align="center">
-  <img src="assets/readme/hero.webp" width="100%" alt="Mini Frank turns a hand-cranked flip-book viewer beside a canal while a rust-coloured robot feeds it the next frame">
+  <a href="examples/showcase/README.md"><img src="examples/showcase/renders/hero.webp" width="100%" alt="Motion design, applied: an orbit web page, a vertical video on easing curves, a square launch video, a post on animation principles and a catalogue interaction, all moving at once"></a>
 </p>
 <!-- fleet:hero:end -->
 
@@ -21,6 +21,22 @@
 ```bash
 npx skills add frankxai/awesome-motion-design-agent-skills
 ```
+
+## Motion, applied
+
+Social formats and web pages built in code. [Open the source, run them, or take the MP4](examples/showcase/README.md).
+
+<p align="center">
+  <a href="examples/showcase/reel.html"><img src="examples/showcase/renders/reel.webp" width="23%" alt="Vertical video: four blocks cross the same distance in one second on four easing curves"></a>
+  <a href="examples/showcase/principles.html"><img src="examples/showcase/renders/principles.webp" width="33%" alt="Portrait post: a ball squashes and stretches, a block crouches before it jumps, and tails swing after a cart stops"></a>
+  <a href="examples/showcase/launch.html"><img src="examples/showcase/renders/launch.webp" width="41%" alt="Square video: an install command types itself and five skill cards stack up"></a>
+</p>
+<p align="center">
+  <a href="examples/showcase/orbits.html"><img src="examples/showcase/renders/orbits.webp" width="49%" alt="Web page: Mercury, Venus, Earth and Mars orbit at their true relative speeds beside a large headline"></a>
+  <a href="examples/showcase/catalogue.html"><img src="examples/showcase/renders/catalogue.webp" width="49%" alt="Web interaction: a coloured skill card grows into its detail view and returns to the grid"></a>
+</p>
+
+## Easing, side by side
 
 <p align="center">
   <img src="assets/readme/easing.svg" width="100%" alt="Four easing curves cover the same distance in the same time. Dots mark equal time steps, so wide gaps mean fast movement.">

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "asset_id": "awesome-motion-design-showcase-principles",
+  "image_path": "examples/showcase/renders/principles.webp",
+  "source_method": "code-rendered",
+  "provider": "Anthropic",
+  "model": "claude-sonnet-5-6",
+  "prompt": "Replace the README image that makes no sense and add applied motion design samples: social media content and web design.",
+  "prompt_note": "No image model was used. The pixels are drawn by examples/showcase/principles.html and captured by render.mjs.",
+  "sha256": "8f3075cb1b1c12f1f99bc84c6805da2f2649f153baf49f9c60dc28e5a6af1d38",
+  "rights_status": "generated-owned",
+  "rights": "CC0-1.0; embedded fonts keep their SIL Open Font Licence.",
+  "agent": {
+    "coding_agent": "claude-code"
+  },
+  "timestamp": "2026-12-30T19:36:55Z"
+}

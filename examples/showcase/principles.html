@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post: three animation principles</title>
+<link rel="stylesheet" href="base.css">
+<style>
+#stage{width:1080px;height:1350px;background:var(--cream);color:var(--ink)}
+.scene{left:0;top:0;width:1080px;height:1350px}
+.scene h2{position:absolute;left:80px;top:100px;font-size:150px}
+.scene p{position:absolute;left:80px;top:420px;width:820px;font-size:46px;line-height:1.3;font-weight:500}
+.floor{left:80px;top:1140px;width:920px;height:4px;background:var(--ink)}
+#ball{left:440px;top:940px;width:200px;height:200px;border-radius:50%;background:var(--cobalt);transform-origin:50% 100%}
+#shadow{left:440px;top:1132px;width:200px;height:20px;border-radius:50%;background:#0d0f1a}
+#jump{left:130px;top:920px;width:220px;height:220px;border-radius:44px;background:var(--coral);transform-origin:50% 100%}
+#cart{left:80px;top:700px;width:460px;height:200px;border-radius:36px;background:var(--ink)}
+.tail{left:0;width:16px;border-radius:8px;transform-origin:50% 0}
+.count{right:80px;bottom:70px;font-size:36px}
+</style></head>
+<body><main id="stage" aria-label="Animated social post showing squash and stretch, anticipation and follow-through">
+<section class="a scene"><h2>Squash<br>&amp; stretch</h2><p>Keep the volume. Wider on impact, taller at speed.</p><span class="a floor"></span><span class="a" id="shadow"></span><span class="a" id="ball"></span><span class="a count mono">1 / 3</span></section>
+<section class="a scene"><h2>Antici-<br>pation</h2><p>Move back first, so the eye knows what comes next.</p><span class="a floor"></span><span class="a" id="jump"></span><span class="a count mono">2 / 3</span></section>
+<section class="a scene"><h2>Follow-<br>through</h2><p>The body stops. What hangs from it keeps going.</p><div class="a" id="rig" style="left:0;top:0"><span class="a" id="cart"></span><span class="a tail" style="left:150px;top:896px;height:190px;background:var(--coral)"></span><span class="a tail" style="left:300px;top:896px;height:240px;background:var(--cobalt)"></span><span class="a tail" style="left:450px;top:896px;height:150px;background:#7a9a1a"></span></div><span class="a floor"></span><span class="a count mono">3 / 3</span></section>
+</main>
+<script type="module">
+import {mount,seg,ease,$,$$,set,lerp,clamp} from "./lib.js";
+const scenes=$$(".scene"),ball=$("#ball"),shadow=$("#shadow"),jump=$("#jump"),rig=$("#rig"),tails=$$(".tail");
+const L=3;
+mount({w:1080,h:1350,duration:L*3,poster:0.9,render(t){
+  const n=Math.floor(t/L), u=t-n*L;
+  scenes.forEach((s,i)=>{
+    s.style.visibility=i===n?"visible":"hidden";
+    if(i!==n)return;
+    const enter=seg(u,0,0.35), leave=seg(u,L-0.28,L,ease.in);
+    set($("h2",s),{x:lerp(140,0,enter)-leave*200,o:enter*(1-leave)});
+    set($("p",s),{x:lerp(220,0,seg(u,0.08,0.45))-leave*140,o:seg(u,0.08,0.45)*(1-leave)});
+  });
+  // Ball: parabolic bounce, stretch follows speed, squash sits at contact.
+  const c=(u%1), h=4*c*(1-c), speed=Math.abs(1-2*c), hit=clamp(1-Math.min(c,1-c)/0.09);
+  const sy=1+0.22*speed-0.5*hit;
+  set(ball,{y:-h*400,sx:1/sy,sy});
+  set(shadow,{sx:lerp(1.2,0.5,h),o:lerp(0.28,0.06,h)});
+  // Jump: crouch and lean back, launch, land.
+  const crouch=seg(u,0.45,0.9,ease.inOut)-seg(u,0.9,1.02,ease.in);
+  const fly=seg(u,0.92,1.75,ease.inOut), air=Math.sin(Math.PI*fly);
+  const land=Math.sin(Math.PI*seg(u,1.75,2.05,ease.linear));
+  const jsy=1-0.34*crouch+0.2*air-0.24*land;
+  set(jump,{x:-44*crouch+fly*600,y:-air*300,sx:1/jsy,sy:jsy,r:-10*crouch+12*air});
+  // Cart: stops at 1.1 s; tails swing on with a damped sine.
+  const drive=seg(u,0.2,1.1,ease.out);
+  set(rig,{x:lerp(-620,330,drive)});
+  tails.forEach((el,i)=>{
+    const s=u<1.1?lerp(0,38,seg(u,0.2,0.55)):38*Math.cos((u-1.1)*(9-i))*Math.exp(-(u-1.1)*2.1);
+    el.style.transform=`rotate(${s}deg)`;
+  });
+}});
+</script></body></html>
